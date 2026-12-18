@@ -199,5 +199,11 @@ mod tests {
 		let mut dst = [b'x'; 10];
 		assert_eq!(ft_strlcpy(&mut dst, b"hello"), 5);
 		assert_eq!(dst, *b"hello\0xxxx");
+		let mut dst = [b'x'; 3];
+		assert_eq!(ft_strlcpy(&mut dst, b"hello"), 5);
+		assert_eq!(dst, *b"he\0");
+		let mut dst = [0u8; 0];
+		assert_eq!(ft_strlcpy(&mut dst, b"hwhw"), 4);
+		assert_eq!(dst, *b"");
 	}
 }
