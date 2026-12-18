@@ -90,6 +90,25 @@ pub fn ft_strlcpy(dst: &mut [u8], src: &[u8]) -> usize {
 	srclen
 }
 
+pub fn ft_strlcat(dst: &mut [u8], src: &[u8]) -> usize {
+	let len_dst = ft_strlen(dst);
+	let len_src = ft_strlen(src);
+	let len_total: usize = len_dst + len_src;
+	if len_dst == dst.len() {
+		return len_total;
+	}
+
+	let mut i: usize = len_dst;
+	let mut k: usize = 0;
+	while (k < len_src) && (i < dst.len() - 1) {
+		dst[i] = src[k];
+		i += 1;
+		k += 1;
+	}
+	dst[i] = b'\0';
+	len_total
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -205,5 +224,26 @@ mod tests {
 		let mut dst = [0u8; 0];
 		assert_eq!(ft_strlcpy(&mut dst, b"hwhw"), 4);
 		assert_eq!(dst, *b"");
+	}
+
+	#[test]
+	fn test_strlcat() {
+		let mut dst = *b"ab\0xxxxx";
+		assert_eq!(ft_strlcat(&mut dst, b"cde"), 5);
+		assert_eq!(dst, *b"abcde\0xx");
+		let mut dst = *b"ab\0x";
+		assert_eq!(ft_strlcat(&mut dst, b"cde"), 5);
+		assert_eq!(dst, *b"abc\0");
+		let mut dst = *b"abc\0";
+		assert_eq!(ft_strlcat(&mut dst, b"de"), 5);
+		assert_eq!(dst, *b"abc\0");
+		let mut dst = *b"abcd";
+		assert_eq!(ft_strlcat(&mut dst, b"ef"), 6);
+		assert_eq!(dst, *b"abcd");
+		let mut dst = [0u8; 0];
+		assert_eq!(ft_strlcat(&mut dst, b"hi"), 2);
+		let mut dst = *b"\0xxx";
+		assert_eq!(ft_strlcat(&mut dst, b"hi\0yo"), 2);
+		assert_eq!(dst, *b"hi\0x");
 	}
 }
