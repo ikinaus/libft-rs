@@ -76,12 +76,12 @@ pub fn ft_memmove(buf: &mut [u8], dst: usize, src: usize, n: usize) {
 }
 
 pub fn ft_strlcpy(dst: &mut [u8], src: &[u8]) -> usize {
-	let mut i: usize = 0;
 	let srclen: usize = ft_strlen(src);
 	if dst.is_empty() {
 		return srclen;
 	}
 
+	let mut i: usize = 0;
 	while (i < dst.len() - 1) && (i < srclen) {
 		dst[i] = src[i];
 		i += 1;
