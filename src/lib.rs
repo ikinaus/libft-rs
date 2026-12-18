@@ -65,12 +65,12 @@ pub fn ft_memcpy(dst: &mut [u8], src: &[u8]) {
 pub fn ft_memmove(buf: &mut [u8], dst: usize, src: usize, n: usize) {
 	let mut i: isize = 0;
 	let mut incr: isize = 1;
-
+	
 	if dst > src {
 		i = n as isize - 1;
-		incr = -1;
+		incr  = -1;
 	}
-
+	
 	while (i >= 0) && (i < (n as isize)) {
 		buf[dst + (i as usize)] = buf[src + (i as usize)];
 		i += incr;
