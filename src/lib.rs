@@ -193,4 +193,11 @@ mod tests {
 		ft_memmove(&mut buf, 1, 0, 4);
 		assert_eq!(buf, [1u8, 1, 2, 3, 4]);
 	}
+	
+	#[test]
+	fn test_strlcpy() {
+		let mut dst = [b'x'; 10];
+		assert_eq!(ft_strlcpy(&mut dst, b"hello"), 5);
+		assert_eq!(dst, *b"hello\0xxxx");
+	}
 }
