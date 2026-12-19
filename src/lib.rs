@@ -109,6 +109,22 @@ pub fn ft_strlcat(dst: &mut [u8], src: &[u8]) -> usize {
 	len_total
 }
 
+pub fn ft_strchr(s: &[u8], c: u8) -> Option<usize> {
+	let len_s: usize = ft_strlen(s);
+	if c == 0 && len_s < s.len() {
+		return Some(len_s);
+	}
+
+	let mut i: usize = 0;
+	while i < len_s {
+		if s[i] == c {
+			return Some(i);
+		}
+		i += 1;
+	}
+	None
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -212,7 +228,7 @@ mod tests {
 		ft_memmove(&mut buf, 1, 0, 4);
 		assert_eq!(buf, [1u8, 1, 2, 3, 4]);
 	}
-	
+
 	#[test]
 	fn test_strlcpy() {
 		let mut dst = [b'x'; 10];
