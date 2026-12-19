@@ -125,6 +125,22 @@ pub fn ft_strchr(s: &[u8], c: u8) -> Option<usize> {
 	None
 }
 
+pub fn ft_strrchr(s: &[u8], c: u8) -> Option<usize> {
+	let len_s: usize = ft_strlen(s);
+	if c == 0 && len_s < s.len() {
+		return Some(len_s);
+	}
+
+	let mut i: usize = len_s;
+	while i > 0 {
+		i -= 1;
+		if s[i] == c {
+			return Some(i);
+		}
+	}
+	None
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -262,6 +278,7 @@ mod tests {
 		assert_eq!(ft_strlcat(&mut dst, b"hi\0yo"), 2);
 		assert_eq!(dst, *b"hi\0x");
 	}
+
 	#[test]
 	fn test_strchr() {
 		let str = b"hello";
@@ -273,5 +290,16 @@ mod tests {
 		let str1 = b"hello\0stop";
 		assert_eq!(ft_strchr(str1, b'\0'), Some(5));
 		assert_eq!(ft_strchr(b"hi\0yo", b'y'), None);
+	}
+	#[test]
+	fn test_strrchr() {
+		let str = b"hello";
+		assert_eq!(ft_strrchr(str, b'o'), Some(4));
+		assert_eq!(ft_strrchr(str, b'l'), Some(3));
+		assert_eq!(ft_strrchr(str, b'\0'), None);
+		assert_eq!(ft_strrchr(str, b'z'), None);
+		let str1 = b"hello\0stop";
+		assert_eq!(ft_strrchr(str1, b'\0'), Some(5));
+		assert_eq!(ft_strrchr(b"hi\0yo", b'y'), None);
 	}
 }
