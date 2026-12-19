@@ -262,4 +262,16 @@ mod tests {
 		assert_eq!(ft_strlcat(&mut dst, b"hi\0yo"), 2);
 		assert_eq!(dst, *b"hi\0x");
 	}
+	#[test]
+	fn test_strchr() {
+		let str = b"hello";
+		assert_eq!(ft_strchr(str, b'o'), Some(4));
+		assert_eq!(ft_strchr(str, b'l'), Some(2));
+		assert_ne!(ft_strchr(str, b'l'), Some(3));
+		assert_eq!(ft_strchr(str, b'\0'), None);
+		assert_eq!(ft_strchr(str, b'z'), None);
+		let str1 = b"hello\0stop";
+		assert_eq!(ft_strchr(str1, b'\0'), Some(5));
+		assert_eq!(ft_strchr(b"hi\0yo", b'y'), None);
+	}
 }
